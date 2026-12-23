@@ -1,0 +1,171 @@
+import type { Messages } from './en'
+
+export const es: Messages = {
+  page: {
+    description:
+      'Explora la actividad, los lenguajes y los colaboradores de cualquier repositorio público de GitHub.',
+    notFoundTitle: 'Página no encontrada',
+    errorTitle: 'Algo ha salido mal',
+  },
+  language: {
+    label: 'Idioma',
+  },
+  search: {
+    label: 'Repositorio de GitHub',
+    placeholder: 'propietario/repositorio o URL de GitHub',
+    shortPlaceholder: 'propietario/repositorio',
+    submit: 'Buscar',
+    invalid:
+      'Escribe un repositorio, por ejemplo pallets/flask o https://github.com/pallets/flask.',
+  },
+  landing: {
+    title: 'Enfoca cualquier repositorio de GitHub',
+    intro:
+      'RepoLens convierte un repositorio público en un panel claro con su actividad, sus lenguajes y su gente. Sin iniciar sesión.',
+    examples: 'Prueba con un ejemplo',
+    sampleData: 'Datos de ejemplo',
+    activityTitle: 'Actividad de commits',
+    activityText: 'Un año de commits por semana, con la media y la semana más activa.',
+    languagesTitle: 'Lenguajes',
+    languagesText: 'En qué está escrito realmente el proyecto, por porcentaje de código.',
+    contributorsTitle: 'Colaboradores',
+    contributorsText: 'Quién hace el trabajo, por número de contribuciones.',
+  },
+  header: {
+    home: 'Inicio de RepoLens',
+    viewOnGitHub: 'Ver en GitHub',
+  },
+  notFound: {
+    textBeforeExample:
+      'Esta dirección no corresponde a un repositorio de GitHub. Las páginas de repositorio tienen este formato:',
+    textAfterExample: 'Busca un repositorio arriba o vuelve al inicio.',
+    goHome: 'Ir a la página de inicio',
+  },
+  crash: {
+    text: 'RepoLens no ha podido mostrar esta página. Recargarla suele solucionarlo.',
+    reload: 'Recargar la página',
+  },
+  overview: {
+    label: 'Resumen del repositorio',
+    loading: (name) => `Cargando ${name}…`,
+    noDescription: 'Sin descripción.',
+    archived: 'Archivado',
+    fork: 'Fork',
+    topics: 'Temas',
+    mainLanguage: 'Lenguaje principal',
+    noLanguage: 'No detectado',
+    license: 'Licencia',
+    noLicense: 'No detectada',
+    defaultBranch: 'Rama predeterminada',
+    created: 'Creado',
+    lastPush: 'Último push',
+    neverPushed: 'Nunca',
+    website: 'Sitio web',
+    empty: 'Este repositorio está vacío. Todavía no tiene commits.',
+  },
+  metrics: {
+    stars: 'Estrellas',
+    forks: 'Forks',
+    watchers: 'Observadores',
+    openIssues: 'Issues y PR abiertos',
+    starsPerDay: (rate, year) => `${rate} al día de media desde ${year}`,
+    perHundredStars: (value) => `${value} por cada 100 estrellas`,
+  },
+  nav: {
+    label: 'Secciones del panel',
+    activity: 'Actividad',
+    languages: 'Lenguajes',
+    commits: 'Commits',
+    contributors: 'Personas',
+  },
+  activity: {
+    title: 'Actividad de commits',
+    summary: (count, shown) => `${shown} ${count === 1 ? 'commit' : 'commits'} en el último año`,
+    loading: 'Cargando la actividad de commits…',
+    computing: 'GitHub está calculando estas estadísticas. Volveremos a comprobarlo enseguida…',
+    empty: 'No hay commits en el último año.',
+    legend: 'Leyenda',
+    aboveAverage: 'Sobre la media',
+    belowAverage: 'Por debajo',
+    average: 'Media',
+    weeklyAverage: 'Media semanal',
+    weeklyAverageUnit: 'commits',
+    busiestWeek: 'Semana más activa',
+    activeWeeks: 'Semanas activas',
+    activeWeeksOf: (total) => `de ${total}`,
+    chartLabel:
+      'Gráfico de barras de commits por semana. Usa las teclas de flecha para leer cada valor.',
+    weekOf: (date) => `Semana del ${date}`,
+    commits: (count, shown) => `${shown} ${count === 1 ? 'commit' : 'commits'}`,
+    differenceAbove: (value) => `${value} por encima de la media`,
+    differenceBelow: (value) => `${value} por debajo de la media`,
+    showTable: 'Ver los commits semanales en una tabla',
+    weekColumn: 'Semana del',
+    commitsColumn: 'Commits',
+  },
+  languages: {
+    title: 'Lenguajes',
+    summary: (count, shown) =>
+      `${shown} ${count === 1 ? 'lenguaje' : 'lenguajes'} por porcentaje de código`,
+    loading: 'Cargando los lenguajes…',
+    empty: 'GitHub no ha detectado ningún lenguaje.',
+    chartLabel:
+      'Gráfico de barras de porcentajes por lenguaje. Usa las teclas de flecha para leer cada valor.',
+    bytes: (shown) => `${shown} bytes`,
+    other: (count) => `Otros (${count})`,
+    showAll: (shown) => `Mostrar los ${shown} lenguajes`,
+  },
+  commits: {
+    title: 'Commits recientes',
+    summary: (count, shown) =>
+      count === 1
+        ? 'Último commit de la rama predeterminada'
+        : `Últimos ${shown} de la rama predeterminada`,
+    loading: 'Cargando los commits…',
+    empty: 'Este repositorio todavía no tiene commits.',
+    unknownDate: 'Fecha desconocida',
+    noMessage: 'Sin mensaje de commit',
+    emailHidden: '[correo oculto]',
+    showAll: (shown) => `Mostrar los ${shown} commits`,
+  },
+  contributors: {
+    title: 'Principales colaboradores',
+    summary: 'Por número de contribuciones',
+    loading: 'Cargando los colaboradores…',
+    empty: 'No se han encontrado colaboradores.',
+    lead: 'Más contribuciones',
+    contributions: (count, shown) =>
+      `${shown} ${count === 1 ? 'contribución' : 'contribuciones'}`,
+    contributionsUnit: (count) => (count === 1 ? 'contribución' : 'contribuciones'),
+    showAll: (shown) => `Mostrar los ${shown} colaboradores`,
+  },
+  common: {
+    showFewer: 'Mostrar menos',
+    slow: 'Está tardando más de lo habitual. Puede que el servidor se esté activando, lo que puede llevar alrededor de un minuto.',
+    tryAgain: 'Reintentar',
+    tryAgainAfter: (time) => `Disponible de nuevo a partir de esta hora: ${time}.`,
+    chartFailed: 'No se ha podido mostrar el gráfico. Los mismos datos aparecen debajo.',
+  },
+  errors: {
+    unknown: 'Algo ha salido mal.',
+    api_unreachable: 'No se ha podido conectar con el servidor de RepoLens.',
+    github_budget_exhausted: 'RepoLens ha agotado por ahora sus peticiones a GitHub.',
+    github_auth_failed: 'El servidor no ha podido iniciar sesión en GitHub.',
+    github_invalid_response: 'GitHub ha devuelto una respuesta inesperada.',
+    github_timeout: 'GitHub ha tardado demasiado en responder.',
+    github_unavailable: 'GitHub tiene problemas en este momento.',
+    github_unreachable: 'No se ha podido conectar con GitHub.',
+    internal_error: 'Algo ha salido mal en el servidor de RepoLens.',
+    invalid_repository: 'Escribe un propietario y un repositorio de GitHub válidos.',
+    rate_limited: 'Se ha alcanzado el límite de peticiones de GitHub.',
+    repository_empty: 'Este repositorio está vacío.',
+    repository_not_found: 'No se ha encontrado el repositorio o es privado.',
+    repository_too_large:
+      'Este repositorio es demasiado grande para que GitHub ofrezca estos datos.',
+    repository_unavailable: 'GitHub ha restringido el acceso a este repositorio.',
+    response_too_large: 'GitHub ha devuelto más datos de los que RepoLens puede procesar.',
+    statistics_pending:
+      'GitHub todavía está calculando estas estadísticas. Inténtalo de nuevo en un momento.',
+    too_many_requests: 'Has alcanzado por ahora el límite de peticiones.',
+  },
+}

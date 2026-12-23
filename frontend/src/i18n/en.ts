@@ -1,0 +1,171 @@
+/**
+ * The English texts. This object also defines the shape that every other
+ * language must have, so a missing or misspelled key does not compile.
+ *
+ * Functions receive numbers and dates already formatted for the language.
+ */
+export const en = {
+  page: {
+    description:
+      'Explore the activity, languages and contributors of any public GitHub repository.',
+    notFoundTitle: 'Page not found',
+    errorTitle: 'Something went wrong',
+  },
+  language: {
+    label: 'Language',
+  },
+  search: {
+    label: 'GitHub repository',
+    placeholder: 'owner/repository or GitHub URL',
+    shortPlaceholder: 'owner/repository',
+    submit: 'Search',
+    invalid: 'Enter a repository such as pallets/flask or https://github.com/pallets/flask.',
+  },
+  landing: {
+    title: 'Bring any GitHub repository into focus',
+    intro:
+      'RepoLens turns a public repository into one clear dashboard of its activity, languages and people. No sign-in needed.',
+    examples: 'Try an example',
+    sampleData: 'Sample data',
+    activityTitle: 'Commit activity',
+    activityText: 'A year of commits by week, with the average and the busiest week marked.',
+    languagesTitle: 'Languages',
+    languagesText: 'What the project is really written in, by share of code.',
+    contributorsTitle: 'Contributors',
+    contributorsText: 'Who does the work, ranked by number of contributions.',
+  },
+  header: {
+    home: 'RepoLens home',
+    viewOnGitHub: 'View on GitHub',
+  },
+  notFound: {
+    textBeforeExample: 'This address does not match a GitHub repository. Repository pages look like',
+    textAfterExample: 'Search for a repository above, or go back to the start.',
+    goHome: 'Go to the home page',
+  },
+  crash: {
+    text: 'RepoLens could not show this page. Reloading it usually helps.',
+    reload: 'Reload the page',
+  },
+  overview: {
+    label: 'Repository overview',
+    loading: (name: string) => `Loading ${name}…`,
+    noDescription: 'No description provided.',
+    archived: 'Archived',
+    fork: 'Fork',
+    topics: 'Topics',
+    mainLanguage: 'Main language',
+    noLanguage: 'Not detected',
+    license: 'License',
+    noLicense: 'None detected',
+    defaultBranch: 'Default branch',
+    created: 'Created',
+    lastPush: 'Last push',
+    neverPushed: 'Never',
+    website: 'Website',
+    empty: 'This repository is empty. It has no commits yet.',
+  },
+  metrics: {
+    stars: 'Stars',
+    forks: 'Forks',
+    watchers: 'Watchers',
+    openIssues: 'Open issues & PRs',
+    starsPerDay: (rate: string, year: string) => `${rate} a day on average since ${year}`,
+    perHundredStars: (value: string) => `${value} per 100 stars`,
+  },
+  nav: {
+    label: 'Dashboard sections',
+    activity: 'Activity',
+    languages: 'Languages',
+    commits: 'Commits',
+    contributors: 'People',
+  },
+  activity: {
+    title: 'Commit activity',
+    summary: (count: number, shown: string) =>
+      `${shown} ${count === 1 ? 'commit' : 'commits'} in the last year`,
+    loading: 'Loading commit activity…',
+    computing: 'GitHub is computing these statistics. Checking again shortly…',
+    empty: 'No commits in the last year.',
+    legend: 'Legend',
+    aboveAverage: 'Above average',
+    belowAverage: 'Below',
+    average: 'Average',
+    weeklyAverage: 'Weekly average',
+    weeklyAverageUnit: 'commits',
+    busiestWeek: 'Busiest week',
+    activeWeeks: 'Active weeks',
+    activeWeeksOf: (total: string) => `of ${total}`,
+    chartLabel: 'Bar chart of commits per week. Use the arrow keys to read each value.',
+    weekOf: (date: string) => `Week of ${date}`,
+    commits: (count: number, shown: string) => `${shown} ${count === 1 ? 'commit' : 'commits'}`,
+    differenceAbove: (value: string) => `${value} above average`,
+    differenceBelow: (value: string) => `${value} below average`,
+    showTable: 'View weekly commits as a table',
+    weekColumn: 'Week of',
+    commitsColumn: 'Commits',
+  },
+  languages: {
+    title: 'Languages',
+    summary: (count: number, shown: string) =>
+      `${shown} ${count === 1 ? 'language' : 'languages'} by share of code`,
+    loading: 'Loading languages…',
+    empty: 'GitHub did not detect any languages.',
+    chartLabel: 'Bar chart of language percentages. Use the arrow keys to read each value.',
+    bytes: (shown: string) => `${shown} bytes`,
+    other: (count: number) => `Other (${count})`,
+    showAll: (shown: string) => `Show all ${shown} languages`,
+  },
+  commits: {
+    title: 'Recent commits',
+    summary: (count: number, shown: string) =>
+      count === 1 ? 'Latest commit on the default branch' : `Latest ${shown} on the default branch`,
+    loading: 'Loading commits…',
+    empty: 'This repository has no commits yet.',
+    unknownDate: 'Unknown date',
+    noMessage: 'No commit message',
+    emailHidden: '[email hidden]',
+    showAll: (shown: string) => `Show all ${shown} commits`,
+  },
+  contributors: {
+    title: 'Top contributors',
+    summary: 'Ranked by contributions',
+    loading: 'Loading contributors…',
+    empty: 'No contributors found.',
+    lead: 'Top contributor',
+    contributions: (count: number, shown: string) =>
+      `${shown} ${count === 1 ? 'contribution' : 'contributions'}`,
+    contributionsUnit: (count: number): string => (count === 1 ? 'contribution' : 'contributions'),
+    showAll: (shown: string) => `Show all ${shown} contributors`,
+  },
+  common: {
+    showFewer: 'Show fewer',
+    slow: 'This is taking longer than usual. The server may be waking up, which can take about a minute.',
+    tryAgain: 'Try again',
+    tryAgainAfter: (time: string) => `Try again after ${time}.`,
+    chartFailed: 'The chart could not be displayed. The same data is listed below.',
+  },
+  /** By the `code` of an API error. The API's own messages are in English. */
+  errors: {
+    unknown: 'Something went wrong.',
+    api_unreachable: 'Could not reach the RepoLens server.',
+    github_budget_exhausted: 'RepoLens has used its GitHub requests for now.',
+    github_auth_failed: 'The server could not sign in to GitHub.',
+    github_invalid_response: 'GitHub returned an unexpected response.',
+    github_timeout: 'GitHub took too long to respond.',
+    github_unavailable: 'GitHub is having problems right now.',
+    github_unreachable: 'Could not connect to GitHub.',
+    internal_error: 'Something went wrong on the RepoLens server.',
+    invalid_repository: 'Enter a valid GitHub owner and repository name.',
+    rate_limited: "GitHub's request limit has been reached.",
+    repository_empty: 'This repository is empty.',
+    repository_not_found: 'Repository not found, or it is private.',
+    repository_too_large: 'This repository is too large for GitHub to provide this data.',
+    repository_unavailable: 'GitHub has restricted access to this repository.',
+    response_too_large: 'GitHub returned more data than RepoLens can handle.',
+    statistics_pending: 'GitHub is still computing these statistics. Try again in a moment.',
+    too_many_requests: 'You have reached the request limit for now.',
+  },
+}
+
+export type Messages = typeof en

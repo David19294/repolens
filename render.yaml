@@ -1,0 +1,26 @@
+# Render Blueprint for the API. Secrets are entered in the Render dashboard, never here.
+services:
+  - type: web
+    name: repolens-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: uv sync --locked
+    startCommand: uv run --no-sync python -m app.server
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.14.11
+      - key: UV_VERSION
+        value: 0.13.16
+      # uv must use the Python that Render installs. A copy that uv downloads itself
+      # might not exist when the service starts, so a mismatch stops the build.
+      - key: UV_PYTHON_DOWNLOADS
+        value: never
+      # Render asks for these two when the Blueprint is created.
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false

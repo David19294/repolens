@@ -1,0 +1,11 @@
+// Recharts takes colors as props; these refer to the theme in index.css.
+export const SERIES = 'var(--color-series)'
+export const SERIES_QUIET = 'var(--color-series-quiet)'
+export const SERIES_ACTIVE = 'var(--color-rank-1)'
+export const INK = 'var(--color-ink)'
+export const MUTED = 'var(--color-muted)'
+export const SUBTLE = 'var(--color-subtle)'
+export const GRID = 'var(--color-line)'
+export const AXIS = 'var(--color-line-strong)'
+export const HOVER = 'var(--color-raised)'
+export const SURFACE = 'var(--color-surface)'

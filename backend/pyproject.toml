@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repolens-backend"
+version = "0.1.0"
+description = "FastAPI backend for RepoLens"
+requires-python = ">=3.12"
+dependencies = [
+    "cachetools",
+    "fastapi",
+    "httpx2",
+    "pydantic-settings",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
