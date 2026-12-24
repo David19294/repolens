@@ -13,14 +13,18 @@ An analytics dashboard for public GitHub repositories. Enter `owner/repository` 
 - **Accessible and responsive:** keyboard support, a table for the activity chart, and layouts from phone to desktop
 - **Clear waiting and failure states:** each section loads and fails on its own, and a notice explains when the server is waking up
 
-## Screenshot
+## Live demo
 
-> 🖼️ **Placeholder: no final screenshot yet.** Add one as `docs/screenshot.png`, then replace this note with `![The RepoLens dashboard](docs/screenshot.png)`.
+**[Open RepoLens](https://repolens-kappa-nine.vercel.app)**, or go straight to an example: [pallets/flask](https://repolens-kappa-nine.vercel.app/pallets/flask).
+
+The API is hosted on a free service that stops when idle, so the first visit can take about a minute to load.
+
+![RepoLens dashboard](docs/screenshot.png)
 
 ## Stack
 
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Recharts
-- **Backend:** Python, FastAPI, Pydantic, HTTPX2
+- **Backend:** Python, FastAPI, Pydantic, HTTPX
 - **Quality:** Vitest, Testing Library, ESLint, pytest, Ruff, GitHub Actions
 - **Hosting:** configured for Vercel (frontend) and Render (backend)
 
@@ -169,7 +173,7 @@ The variables above work here too. These matter most:
 | Variable | Required | Value |
 |---|---|---|
 | `ENVIRONMENT` | Yes | `production`. On Render, the API does not start without it. |
-| `CORS_ALLOWED_ORIGINS` | Yes | The exact address of the site, such as `https://repolens.vercel.app`, without a trailing slash. Wildcards, HTTP and local addresses stop the API from starting. |
+| `CORS_ALLOWED_ORIGINS` | Yes | The exact address of the site, such as `https://repolens-kappa-nine.vercel.app`, without a trailing slash. Wildcards, HTTP and local addresses stop the API from starting. |
 | `GITHUB_TOKEN` | Yes, in practice | A fine-grained token with read-only access to public repositories and no other permissions. The API starts without one, but can then load only about 10 new repositories an hour for all visitors together. Use a separate token from the one on your computer, and note when it expires. |
 
 Render sets `PORT` and `RENDER` itself. Do not set `RENDER` anywhere else: it makes the API trust the visitor address reported by Render's proxy.
@@ -178,7 +182,7 @@ Render sets `PORT` and `RENDER` itself. Do not set `RENDER` anywhere else: it ma
 
 | Variable | Required | Value |
 |---|---|---|
-| `VITE_API_URL` | Yes | The HTTPS address of the API without a path, such as `https://repolens-api.onrender.com`. |
+| `VITE_API_URL` | Yes | The HTTPS address of the API without a path, such as `https://repolens-api-01sp.onrender.com`. |
 
 It is read during the build, so redeploy after changing it.
 
@@ -214,7 +218,7 @@ A request without a usable header shares one limit with all others like it. That
 Only a real deployment can confirm this. Do it before sharing the site, and again after adding a custom domain or another proxy. In PowerShell, with your own address:
 
 ```powershell
-$api = "https://repolens-api.onrender.com"
+$api = "https://repolens-api-01sp.onrender.com"
 function Get-Status { curl.exe -s -o NUL -w "%{http_code} " @args }
 ```
 
